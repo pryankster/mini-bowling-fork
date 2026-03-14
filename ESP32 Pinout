@@ -1,0 +1,60 @@
+
+I'm using a AITRIP ESP32-S3-N8R2 development board, that I sourced from Amazon.  The nice thing about this
+board is that it includes a screw-terminal breakout board for the ESP32 (https://www.amazon.com/dp/B0FD3LHMPN)
+Also, it's super cheap (23USD for two dev boards and two breakouts).
+
+Another nice feature of the ESP32 is that pretty much any pin can be used for any function because
+of an internal switching matrix.
+
+Unfortunately, the pinouts on ESP32 dev boards vary a lot, so I'll list the pins that I use on this 
+particular board.  
+
+Hall Sensor, I2C, and IR/Cross sensor 3v3 on busbar.
+
+
+  3.3V  To Bus Bar            )           GND    RASPI GND
+  3.3V                                  x TX     RASPI GPIO RX
+x RST   RASPI GPIO XX                   x RX     RASPI GPIO TX
+  IO4                                     IO1
+  IO5                                   x IO2  y Hall Sensor Data (grey)
+  IO6                                   x IO42 y LED 1
+  IO7                                   x IO41 y LED 2
+  IO15                                  x IO40 y Deck LED Left (yellow)
+  IO16                                  x IO39 y Deck LED Right (red)
+  IO17                                  x IO38 y Lane LED Left (blue)
+  IO18                                  x IO37 y Lane LED Right (black)
+  IO8                                   x IO36 y Ball Speed Sensor
+  IO3                                   x IO35 y Ball Sensor
+  IO46                                    IO0
+  IO9                                   x IO45 y Conveyor Relay
+  IO10                                  x IO48 y Turret STEP
+  IO11                                  x IO47 y Turret DIR
+  IO12                                  x IO21 y IR Sensor Data (Grey)
+  IO13                                    IO20 y I2C SDA (Orange)
+  IO14                                    IO19 y I2C SCL (Red)
+x 5V    To Bus bar                        GND                           
+x GND   Hall Sensor GND  (Black)          GND  y I2C GND (Black)                 
+
+TBD:
+  
+  Deck LED Right
+  Lane LED Left
+  Lane LED Right
+  Ball 1 LED
+  Ball 2 LED
+
+Instead of directly driving the servos from the 3.3v ESP32, I decided to use 
+a PWM breakout board with a PCF9685 chip.  The breakout board uses the 
+Adafruit PWM ServoDriver library.  The chip itself supports 16 channels 
+of PWM, though we only use 7.   The other channels could be used for
+LEDs, but the servos require the chip to run at 50Hz, which is too 
+slow of a refresh rate for LED dimming.
+
+The servos are connected to the PWM breakout channels like this:
+0:  Scissor Servo
+1:  Slide Servo
+2:  Left Raise Servo
+3:  Right Raise Servo
+4:  Left Sweep
+5:  Right Sweep
+6:  Ball Return

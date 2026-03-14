@@ -1,1 +1,14 @@
 *.user.h
+.DS_Store
+.pio
+.vscode
+*.swp
+*.swo
+*.log
+*.bak
+*.tmp
+*.backup
+*.old
+*.orig
+*.rej
+*.o
