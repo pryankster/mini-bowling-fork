@@ -1,14 +1,15 @@
 #ifdef SERVO_MUX_ADDR
 #include <Arduino.h>
-#include <Servo.h>
 #include "I2CServo.h"
 
 static ServoConfig s180Config = {
 	0, 180, 
+    72, 440
 };
 
 static ServoConfig s270Config = {
 	0, 270,
+    105, 488
 };
 
 static Adafruit_PWMServoDriver servos;
